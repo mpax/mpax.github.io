@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Maths Milestones — Ahead, on track, or below? With evidence.</title>
+<meta name="description" content="Maths Milestones is an offline iOS progress-checkpoint app for Year 8 & 9 GCSE maths. Tick what's been taught, sit a 30-question checkpoint, get Ahead / On track / Below — topic by topic, with evidence. No account, no tracking.">
+<meta name="keywords" content="Maths Milestones, GCSE maths, Year 8 maths, Year 9 maths, maths checkpoints, maths practice, iPhone, iPad, offline, M-Pax">
+<meta name="author" content="M-Pax">
+<meta name="theme-color" content="#0C2547">
+<link rel="canonical" href="https://m-pax.net/maths-milestones/">
+<link rel="icon" type="image/png" sizes="32x32" href="images/branding/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="images/branding/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="images/branding/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://m-pax.net/maths-milestones/">
+<meta property="og:title" content="Maths Milestones — Ahead, on track, or below? With evidence.">
+<meta property="og:description" content="Offline GCSE maths checkpoints for Years 8 & 9. 9 checkpoints per year · 30 questions per test · one shared screen for student + parent.">
+<meta property="og:image" content="https://m-pax.net/maths-milestones/images/branding/og-image.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="1024">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Maths Milestones — Ahead, on track, or below? With evidence.">
+<meta name="twitter:description" content="Offline GCSE maths checkpoints for Years 8 & 9. Tick taught topics, sit 30 questions, see exactly where you stand.">
+<meta name="twitter:image" content="https://m-pax.net/maths-milestones/images/branding/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0C2547;
+  --navy-2:#14365F;
+  --navy-3:#071A33;
+  --gold:#EAB647;
+  --gold-deep:#C08A1A;
+  --gold-soft:#FDF0D5;
+  --cream:#F7F5EF;
+  --paper:#FFFFFF;
+  --ink:#101E33;
+  --ink-2:#43536B;
+  --ink-3:#7A8AA1;
+  --border:#DFE5EE;
+  --border-strong:#B9C4D8;
+  --radius-sm:12px;
+  --radius:20px;
+  --radius-lg:28px;
+  --radius-pill:999px;
+  --shadow-sm:0 1px 3px rgba(12,37,71,.08),0 1px 2px rgba(12,37,71,.06);
+  --shadow:0 8px 24px rgba(12,37,71,.09),0 4px 8px rgba(12,37,71,.06);
+  --shadow-lg:0 24px 48px rgba(7,26,51,.35),0 12px 24px rgba(7,26,51,.22);
+  --max:1160px;
+  --nav-h:68px;
+}
+html{scroll-behavior:smooth;scrollbar-gutter:stable}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit}
+img{max-width:100%;display:block}
+button{font:inherit}
+:focus-visible{outline:2px solid var(--gold-deep);outline-offset:3px}
+.skip{position:absolute;left:-9999px;top:12px;z-index:9999;background:var(--navy);color:#fff;padding:10px 16px;border-radius:8px;font-weight:600}
+.skip:focus{left:12px}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.serif{font-family:"Instrument Serif",Georgia,serif}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+@media(min-width:768px){.wrap{padding:0 32px}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);background:rgba(12,37,71,.06);border:1px solid rgba(12,37,71,.12);padding:6px 11px;border-radius:999px}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold-deep)}
+.eyebrow.on-dark{color:#FDF0D5;background:rgba(234,182,71,.12);border-color:rgba(234,182,71,.3)}
+.eyebrow.on-dark::before{background:var(--gold)}
+nav{position:fixed;inset:0 0 auto 0;z-index:50;height:var(--nav-h);background:rgba(247,245,239,.88);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);border-bottom:1px solid rgba(223,229,238,.9);transition:height .2s,background .2s,box-shadow .2s}
+nav.scrolled{height:60px;background:rgba(255,255,255,.94);box-shadow:0 1px 0 rgba(12,37,71,.06),0 4px 16px rgba(12,37,71,.06)}
+.nav-inner{max-width:var(--max);margin:0 auto;padding:0 24px;height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
+@media(min-width:768px){.nav-inner{padding:0 32px}}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none}
+.brand-mark{width:36px;height:36px;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(12,37,71,.25);flex-shrink:0;background:var(--navy);display:grid;place-items:center}
+.brand-mark img{width:100%;height:100%;object-fit:cover}
+.brand-wordmark{font-family:"Instrument Serif",Georgia,serif;font-size:20px;letter-spacing:-.02em;line-height:1;color:var(--navy);font-weight:400}
+.nav-links{display:none;align-items:center;gap:26px;list-style:none}
+@media(min-width:940px){.nav-links{display:flex}}
+.nav-links a{text-decoration:none;font-size:13.5px;font-weight:500;color:var(--ink-2);letter-spacing:.01em;position:relative;padding:4px 0}
+.nav-links a:hover{color:var(--navy)}
+.nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1.5px;background:var(--navy);transform:scaleX(0);transform-origin:left;transition:transform .2s}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-cta{display:flex;align-items:center;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:600;letter-spacing:.01em;padding:11px 18px;border-radius:999px;text-decoration:none;border:1px solid transparent;cursor:pointer;white-space:nowrap;transition:transform .15s,box-shadow .15s,background .15s,color .15s,border-color .15s}
+.btn:active{transform:scale(.98)}
+.btn-gold{background:var(--gold);color:#231A02;box-shadow:0 4px 14px rgba(234,182,71,.4)}
+.btn-gold:hover{background:#F0C25E;box-shadow:0 6px 20px rgba(234,182,71,.45);transform:translateY(-1px)}
+.btn-navy{background:var(--navy);color:#fff;box-shadow:0 4px 14px rgba(12,37,71,.26)}
+.btn-navy:hover{background:var(--navy-3);transform:translateY(-1px)}
+.btn-secondary{background:var(--paper);color:var(--navy);border-color:var(--border);box-shadow:var(--shadow-sm)}
+.btn-secondary:hover{border-color:var(--border-strong);transform:translateY(-1px);box-shadow:var(--shadow)}
+.btn-ghost-light{background:transparent;color:#fff;border-color:rgba(255,255,255,.28)}
+.btn-ghost-light:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.4)}
+.btn-sm{padding:8px 14px;font-size:13px}
+.mobile-toggle{display:grid;place-items:center;width:40px;height:40px;border-radius:999px;border:1px solid var(--border);background:var(--paper);color:var(--navy);cursor:pointer}
+@media(min-width:940px){.mobile-toggle{display:none}}
+.mobile-panel{display:none;position:fixed;inset:var(--nav-h) 0 auto 0;background:rgba(255,255,255,.98);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:16px 24px 24px;z-index:49}
+.mobile-panel.open{display:block}
+.mobile-panel a{display:block;padding:14px 0;text-decoration:none;color:var(--ink);font-weight:500;border-bottom:1px solid var(--border)}
+.mobile-panel a:last-child{border-bottom:0}
+.hero{position:relative;overflow:hidden;background:var(--navy);color:#EDF1F7;padding:calc(var(--nav-h) + 40px) 0 56px}
+@media(min-width:960px){.hero{padding:calc(var(--nav-h) + 64px) 0 84px}}
+.hero-bg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.hero-bg svg{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
+.hero-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(900px 600px at 72% 18%,rgba(234,182,71,.13),transparent 60%),radial-gradient(700px 500px at 8% 85%,rgba(20,54,95,.4),transparent 60%),linear-gradient(180deg,rgba(7,26,51,.1),rgba(7,26,51,.55) 90%)}
+.hero-grid{position:relative;z-index:1;display:grid;gap:44px;align-items:center}
+@media(min-width:960px){.hero-grid{grid-template-columns:1.05fr .95fr;gap:48px}}
+.hero-copy{max-width:600px}
+.hero h1{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(40px,6vw,64px);font-weight:400;line-height:.94;letter-spacing:-.04em;color:#fff;margin:18px 0 16px}
+.hero h1 em{font-style:italic;color:var(--gold);font-weight:400}
+.hero-lead{font-size:clamp(16px,2.2vw,18.5px);line-height:1.6;color:rgba(237,241,247,.88);max-width:50ch;margin-bottom:12px}
+.hero-note{font-size:13.5px;line-height:1.65;color:rgba(237,241,247,.66);max-width:58ch;margin-bottom:24px}
+.hero-note strong{color:#fff}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:22px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:16px;align-items:center;font-size:12.5px;color:rgba(237,241,247,.7);border-top:1px solid rgba(255,255,255,.14);padding-top:18px;margin-top:4px}
+.hero-meta span{display:inline-flex;align-items:center;gap:7px}
+.hero-coord{display:none;font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:rgba(237,241,247,.48);margin-top:18px;gap:16px}
+@media(min-width:960px){.hero-coord{display:flex}}
+.device-wrap{position:relative;display:grid;place-items:center;padding:12px}
+@media(min-width:960px){.device-wrap{padding:8px 0 8px 24px}}
+.device{position:relative;width:min(320px,86vw);aspect-ratio:1320/2868;background:#0A1D36;border-radius:48px;padding:11px;box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 0 0 1px rgba(255,255,255,.1),0 20px 60px rgba(0,0,0,.5),0 8px 24px rgba(0,0,0,.4);transform:rotate(-.6deg)}
+@media(min-width:960px){.device{width:340px}}
+.device-screen{width:100%;height:100%;background:#000;border-radius:38px;overflow:hidden;position:relative;display:flex;flex-direction:column;border:1px solid rgba(0,0,0,.06)}
+.device-screen img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.hero-card-float{position:absolute;right:-6px;bottom:22px;background:var(--paper);border:1px solid var(--border);border-radius:16px;padding:12px 14px;box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:10px;font-size:12px;transform:rotate(1.2deg);max-width:250px;z-index:3;color:var(--ink)}
+@media(max-width:959px){.hero-card-float{display:none}}
+.hero-card-float strong{font-size:13px;color:var(--navy);display:block}
+.hero-card-float small{color:var(--ink-3);font-size:11px}
+.hero-card-float2{position:absolute;left:-8px;top:66px;background:rgba(255,255,255,.96);color:var(--navy);border-radius:14px;padding:10px 12px;box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:8px;font-size:11px;font-weight:600;transform:rotate(-1.6deg);max-width:230px;z-index:3;border:1px solid rgba(255,255,255,.6)}
+@media(max-width:959px){.hero-card-float2{display:none}}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.02em;padding:5px 10px;border-radius:999px}
+.pill-ahead{background:#E5F3E9;color:#166534}
+.pill-track{background:#FEF3C7;color:#92400E}
+.pill-below{background:#FEE2E2;color:#991B1B}
+@media(prefers-reduced-motion:no-preference){.device{animation:float 6s ease-in-out infinite}@keyframes float{0%,100%{transform:rotate(-.6deg) translateY(0)}50%{transform:rotate(-.2deg) translateY(-6px)}}}
+.trustbar{position:relative;z-index:1;margin-top:36px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);backdrop-filter:blur(10px);border-radius:16px;padding:14px 18px;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:rgba(237,241,247,.74)}
+.trustbar b{color:var(--gold)}
+.section{padding:72px 0;position:relative}
+@media(min-width:768px){.section{padding:92px 0}}
+.section-cream{background:var(--cream)}
+.section-white{background:var(--paper)}
+.section-navy{background:var(--navy);color:#E8EDF5}
+.section-gold{background:var(--gold-soft)}
+.section h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:.96;letter-spacing:-.03em}
+.section h2 em{font-style:italic;font-weight:400}
+.kicker{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--gold-deep);margin-bottom:12px}
+.kicker.on-dark{color:var(--gold)}
+.prose{color:var(--ink-2);font-size:15.5px;line-height:1.7}
+.prose strong{color:var(--ink);font-weight:600}
+.on-dark-prose{color:rgba(232,237,245,.84)}
+.loop-grid{display:grid;gap:18px;margin-top:36px}
+@media(min-width:820px){.loop-grid{grid-template-columns:repeat(2,1fr);gap:20px}}
+.loop-card{background:var(--paper);border:1px solid var(--border);border-radius:20px;padding:26px;box-shadow:var(--shadow-sm);position:relative;overflow:hidden}
+.loop-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--navy),var(--gold))}
+.loop-num{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.loop-num i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:var(--gold);font-style:normal;font-size:13px}
+.loop-card h3{font-family:"Instrument Serif",Georgia,serif;font-size:24px;font-weight:400;color:var(--navy);margin-bottom:8px;letter-spacing:-.02em}
+.loop-card p{font-size:14px;line-height:1.65;color:var(--ink-2)}
+.loop-card small{display:inline-flex;margin-top:14px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-deep)}
+.split{display:grid;gap:40px;align-items:center}
+@media(min-width:900px){.split{grid-template-columns:1.02fr .98fr;gap:56px}}
+@media(min-width:900px){.split.reverse>*:first-child{order:2}.split.reverse>*:last-child{order:1}}
+.split-media{position:relative}
+.frame-card{background:var(--paper);border:1px solid var(--border);border-radius:20px;padding:18px;box-shadow:var(--shadow);overflow:hidden}
+.frame-card header{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid var(--border);margin-bottom:14px}
+.frame-card header strong{font-size:13px;letter-spacing:-.01em;color:var(--navy)}
+.frame-card header span{font-size:11px;color:var(--ink-3);font-family:"JetBrains Mono",monospace}
+.frame-card img{width:100%;border-radius:12px;box-shadow:var(--shadow-sm)}
+.feature-list{display:grid;gap:14px;margin-top:28px}
+.feature-row{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start}
+.feature-row i{width:40px;height:40px;border-radius:10px;background:#EAF0F8;display:grid;place-items:center;font-style:normal;font-size:18px;color:var(--navy)}
+.feature-row strong{display:block;color:var(--navy);font-weight:600;margin-bottom:2px}
+.feature-row span{font-size:14px;color:var(--ink-2);line-height:1.55}
+.gallery{padding:56px 0 72px}
+.gallery-grid{display:grid;gap:20px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:820px){.gallery-grid{grid-template-columns:repeat(4,1fr)}}
+.gallery-item{position:relative;background:var(--paper);border:1px solid var(--border);border-radius:20px;padding:12px;box-shadow:var(--shadow-sm);transition:transform .2s,box-shadow .2s}
+.gallery-item:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.gallery-item img{width:100%;border-radius:12px;aspect-ratio:1320/2868;object-fit:cover;object-position:top center}
+.gallery-label{font-size:12px;font-weight:600;color:var(--ink-2);text-align:center;margin-top:10px}
+.badge-grid{display:grid;gap:16px;margin-top:32px}
+@media(min-width:760px){.badge-grid{grid-template-columns:repeat(3,1fr)}}
+.badge-card{background:var(--paper);border:1px solid var(--border);border-radius:18px;padding:22px;box-shadow:var(--shadow-sm)}
+.badge-card h3{font-family:"Instrument Serif",Georgia,serif;font-size:21px;color:var(--navy);margin-bottom:6px;font-weight:400}
+.badge-card p{font-size:13.5px;color:var(--ink-2);line-height:1.6}
+.faq{max-width:780px;margin:36px auto 0;text-align:left}
+.faq details{background:var(--paper);border:1px solid var(--border);border-radius:14px;padding:18px 20px;margin-bottom:12px;box-shadow:var(--shadow-sm)}
+.faq summary{font-weight:600;color:var(--navy);cursor:pointer;font-size:15px}
+.faq details p{margin-top:10px;font-size:14px;color:var(--ink-2);line-height:1.65}
+.cta-box{position:relative;overflow:hidden;background:var(--navy);color:#fff;border-radius:var(--radius-lg);padding:48px 32px;text-align:center}
+@media(min-width:768px){.cta-box{padding:64px 48px}}
+.cta-box h2{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(30px,4.5vw,48px);font-weight:400;margin-bottom:14px}
+.cta-box h2 em{font-style:italic;color:var(--gold)}
+.cta-box p{max-width:560px;margin:0 auto 24px;color:rgba(232,237,245,.84)}
+footer{padding:40px 0;background:var(--navy-3);color:rgba(232,237,245,.7);font-size:13px}
+.footer-inner{max-width:var(--max);margin:0 auto;padding:0 24px;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
+.footer-links{display:flex;flex-wrap:wrap;gap:18px;list-style:none}
+.footer-links a{text-decoration:none;color:rgba(232,237,245,.85);transition:color .2s}
+.footer-links a:hover{color:#fff}
+table.spec{width:100%;border-collapse:collapse;margin-top:24px;font-size:13.5px;background:var(--paper);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+table.spec th,table.spec td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--border)}
+table.spec th{background:#F1F4F9;color:var(--navy);font-weight:700}
+table.spec tr:last-child td{border-bottom:0}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav id="nav" aria-label="Primary">
+  <div class="nav-inner">
+    <a class="brand" href="/maths-milestones/">
+      <span class="brand-mark"><img src="images/branding/icon.png" alt="" width="36" height="36"></span>
+      <span class="brand-wordmark">Maths Milestones</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#honest">Honest tests</a></li>
+      <li><a href="#badges">Badges</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a class="btn btn-gold btn-sm" href="#download">Get the app</a>
+      <button class="mobile-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobilePanel">☰</button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-panel" id="mobilePanel">
+  <a href="#how">How it works</a>
+  <a href="#honest">Honest tests</a>
+  <a href="#badges">Badges</a>
+  <a href="#faq">FAQ</a>
+  <a href="privacy.html">Privacy</a>
+  <a href="#download" class="btn btn-gold" style="margin-top:12px">Get the app</a>
+</div>
+
+<main id="main">
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+            <path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#grid)"/>
+      </svg>
+    </div>
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow on-dark">GCSE Maths · Years 8 &amp; 9 · iPhone + iPad</span>
+          <h1>Ahead, on track, or below — <em>with evidence.</em></h1>
+          <p class="hero-lead">Maths Milestones answers one question for a student and parent looking at the same screen: are we ahead of, on track with, or below the expected point in GCSE maths right now — topic by topic, with evidence?</p>
+          <p class="hero-note"><strong>No lessons. No predicted grades. No accounts.</strong> Set it up together in 5 screens, tick what's actually been taught at school, then sit a 30-question checkpoint. The app marks it on-device and shows exactly what to practise next.</p>
+          <div class="hero-actions">
+            <a class="btn btn-secondary" href="#download" id="download" style="cursor:default">Coming soon on the App Store</a>
+            <a class="btn btn-ghost-light" href="#how">See how it works</a>
+          </div>
+          <div class="hero-meta">
+            <span>🛡️ Private &amp; offline</span>
+            <span>📝 30 Q · 3 × 10 · 45–60 marks</span>
+            <span>🐾 Creature badges</span>
+          </div>
+          <div class="hero-coord">
+            <span>Bundle: net.m-pax.MathsMilestones</span>
+            <span>iOS 17.4+ · iPhone &amp; iPad</span>
+            <span>Made by M-Pax</span>
+          </div>
+        </div>
+        <div class="device-wrap">
+          <div class="device" aria-hidden="true">
+            <div class="device-screen">
+              <img src="images/screenshots/topics.png" alt="Maths Milestones topics screen showing checkpoint topics">
+            </div>
+          </div>
+          <div class="hero-card-float">
+            <span class="pill pill-track">On track</span>
+            <div><strong>Checkpoint CP3 · Year 9</strong><small>Evidence from marked tests only</small></div>
+          </div>
+          <div class="hero-card-float2">
+            <span>📍</span> 9 checkpoints per year · expected-point marker
+          </div>
+        </div>
+      </div>
+      <div class="trustbar">
+        <b>On-device</b> · <b>Data Not Collected</b> · <b>Offline-first</b> · <b>Original questions only</b>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-cream" id="how">
+    <div class="wrap">
+      <div style="max-width:720px">
+        <p class="kicker">How it works</p>
+        <h2 class="serif" style="font-size:clamp(32px,4.5vw,48px)">One loop. <em>Student + parent, same screen.</em></h2>
+        <p class="prose" style="margin-top:14px">There is no parent mode, no parent-only number, no hidden dashboard. Kids and parents see identical information. Each school year is a progress map of <strong>9 checkpoints</strong> (3 terms × 3) on the Edexcel-style GCSE pathway.</p>
+      </div>
+      <div class="loop-grid">
+        <div class="loop-card">
+          <div class="loop-num"><i>1</i> Taught ticks</div>
+          <h3>Tick what's been taught</h3>
+          <p>Open a checkpoint and tick which topics have actually been taught at school. Untaught topics are never tested and can never lower a status. The builder shows exactly what the test will — and won't — cover.</p>
+          <small>Coverage before questions</small>
+        </div>
+        <div class="loop-card">
+          <div class="loop-num"><i>2</i> Checkpoint test</div>
+          <h3>Sit 30 questions in 3 sections</h3>
+          <p>Every checkpoint test is exactly 30 questions, 45–60 marks, in 3 sections of 10 with pause between sections. Levels are always visible: L1 Core · L2 Standard · L3 Challenge. Marking happens once, at the end — never mid-test.</p>
+          <small>9 Core · 12 Standard · 9 Challenge</small>
+        </div>
+        <div class="loop-card">
+          <div class="loop-num"><i>3</i> Results that teach</div>
+          <h3>Plain summary + practise-next</h3>
+          <p>After marking: a plain summary, scores by level and topic, per-question review with worked solutions (revealed only after attempting), and one repair card — “what to practise next”. If the answer isn't the practise card, the loop isn't done.</p>
+          <small>Solutions after attempt only</small>
+        </div>
+        <div class="loop-card">
+          <div class="loop-num"><i>4</i> Map updates</div>
+          <h3>Ahead · On track · Below</h3>
+          <p>Map, mastery and status update in one transaction. Mastery % and Ahead / On track / Below are the only progress claims — the app never predicts GCSE grades. Badges are permanent and one-way: once earned, never lost.</p>
+          <small>Evidence, not estimates</small>
+        </div>
+      </div>
+      <table class="spec" aria-label="Test specification">
+        <tr><th>Test shape</th><th>Rule (always true)</th></tr>
+        <tr><td>Length</td><td>Exactly 30 questions · 45–60 marks · 3 sections of 10</td></tr>
+        <tr><td>Mix</td><td>6/3/1 + 2/6/2 + 1/3/6 across the three sections</td></tr>
+        <tr><td>Coverage</td><td>≥ 2 GCSE-level questions per taught topic — or an honest shortfall, never padding</td></tr>
+        <tr><td>Levels</td><td>Every question shows L1 / L2 / L3 + GCSE badge where applicable</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="section section-white" id="honest">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <p class="kicker">Honest by design</p>
+          <h2 class="serif" style="font-size:clamp(32px,4.5vw,48px);margin-bottom:18px">Never test <em>the untaught.</em></h2>
+          <p class="prose" style="max-width:52ch;margin-bottom:8px">The builder shows real assembled numbers — never estimates. Every topic page gives the big idea, what you'll learn, key vocabulary, a tiny example and the common mistake, so families tick taught-state with confidence.</p>
+          <div class="feature-list">
+            <div class="feature-row">
+              <i>✅</i>
+              <div><strong>Coverage honesty</strong><span>On shortfall the app says exactly what's missing and uses fixed exits in order — it never pads, repeats a question, or silently weakens a guarantee.</span></div>
+            </div>
+            <div class="feature-row">
+              <i>🔒</i>
+              <div><strong>Solutions after attempt only</strong><span>Worked solutions, answers and mark schemes appear only after the question has been attempted — after the whole test is marked, in a test.</span></div>
+            </div>
+            <div class="feature-row">
+              <i>📴</i>
+              <div><strong>Offline is normal</strong><span>Map, ticking, building, sitting, marking, results and review all work with no network, indefinitely. Network adds only anonymous pack updates.</span></div>
+            </div>
+            <div class="feature-row">
+              <i>📐</i>
+              <div><strong>Original exam-style questions</strong><span>All content is original. Past-paper material is never copied, paraphrased or re-numbered into a pack.</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="split-media">
+          <div class="frame-card">
+            <header><strong>Topic detail · Algebraic fractions</strong><span>CP3 · Big idea + vocab</span></header>
+            <img src="images/screenshots/topic-detail.png" alt="Maths Milestones topic detail screen for Algebraic fractions with big idea, learning points and vocabulary" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-gold" id="badges">
+    <div class="wrap">
+      <div class="split reverse">
+        <div class="split-media">
+          <div class="frame-card">
+            <header><strong>Pick your year · First test</strong><span>Year 8 · Year 9</span></header>
+            <img src="images/screenshots/pick-year.png" alt="Maths Milestones year picker for Year 8 and Year 9" loading="lazy">
+          </div>
+        </div>
+        <div>
+          <p class="kicker">Creature Collection</p>
+          <h2 class="serif" style="font-size:clamp(32px,4.5vw,48px);margin-bottom:18px">Badges that <em>mean something.</em></h2>
+          <p class="prose" style="max-width:52ch;margin-bottom:8px">Every topic has a creature with three stages — Met, Grown, Apex — earned only in marked checkpoint tests. Practise never earns badges. Finish a checkpoint's creatures to light up its scene.</p>
+          <div class="badge-grid">
+            <div class="badge-card">
+              <h3>Year 8 · Friendly animals</h3>
+              <p>Fraction Ferret · Decimal Mole · Ratio Fox · Equation Eel · Graph Goat · Probability Penguin — 16 creatures across CP1–CP8.</p>
+            </div>
+            <div class="badge-card">
+              <h3>Year 9 · Wilder &amp; cooler</h3>
+              <p>Index Lynx · Equation Wolf · Pythagoras Bear · Trigonometry Hawk · Quadratic Cougar · Venn Otter — 26 topics, CP1–CP8.</p>
+            </div>
+            <div class="badge-card">
+              <h3>Met → Grown → Apex</h3>
+              <p>Met: taught + scored. Grown: mastery 0.70. Apex: status Ahead. Scenes go gold when every creature is Grown.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery section-white">
+    <div class="wrap">
+      <p class="kicker" style="text-align:center">Screenshots</p>
+      <h2 class="serif" style="font-size:clamp(32px,4.5vw,48px);text-align:center;margin-bottom:8px">Inside the app</h2>
+      <p class="prose" style="text-align:center;max-width:600px;margin:0 auto 36px">Set up together in ≤ 5 screens. iPhone + iPad, iOS 17.4+. One student per device. One shared interface.</p>
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img src="images/screenshots/welcome.png" alt="Welcome screen: Are you ahead, on track, or below the expected point in High School Maths?" loading="lazy">
+          <div class="gallery-label">Welcome</div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/screenshots/pick-year.png" alt="Pick year screen with Year 8 and Year 9 options" loading="lazy">
+          <div class="gallery-label">Pick your year</div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/screenshots/topics.png" alt="Topics list grouped by checkpoint with descriptors" loading="lazy">
+          <div class="gallery-label">Topics</div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/screenshots/topic-detail.png" alt="Topic detail with big idea, what you'll learn, key vocabulary and tiny example" loading="lazy">
+          <div class="gallery-label">Topic detail</div>
+        </div>
+      </div>
+      <p style="text-align:center;font-size:13px;color:var(--ink-3);margin-top:24px">iPad layouts included in-app (sidebar map, slide-over working canvas, Split View aware). Screenshots: iPhone.</p>
+    </div>
+  </section>
+
+  <section class="section section-cream" id="faq">
+    <div class="wrap">
+      <p class="kicker" style="text-align:center">FAQ</p>
+      <h2 class="serif" style="font-size:clamp(32px,4.5vw,48px);text-align:center;margin-bottom:8px">Questions parents <em>actually ask.</em></h2>
+      <div class="faq">
+        <details>
+          <summary>Which years and boards does it cover?</summary>
+          <p>Years 8 and 9 on an Edexcel-style GCSE pathway. Each year has 9 checkpoints (3 terms × 3), each naming the topics that should have been learned by that point. The data model supports more years; v1 ships Year 8 + Year 9 content.</p>
+        </details>
+        <details>
+          <summary>Does it predict GCSE grades?</summary>
+          <p>No — deliberately. In Years 8–9 the app makes only two claims: mastery % and Ahead / On track / Below. No predicted or estimated GCSE grades, ever.</p>
+        </details>
+        <details>
+          <summary>Is there a parent lock or parent-only report?</summary>
+          <p>No. One shared interface by design: student and parent see identical information on the same screen. Set it up together and read results together.</p>
+        </details>
+        <details>
+          <summary>What if school hasn't taught everything yet?</summary>
+          <p>That's the point. Tick only what's been taught. Untaught topics are never tested and never lower a status. If a test can't be honestly assembled, the app shows exactly what's missing instead of padding or repeating questions.</p>
+        </details>
+        <details>
+          <summary>Does it work offline? What data leaves the device?</summary>
+          <p>Yes — offline is the normal case. No accounts, no analytics, no tracking. The only network destination is the static question-pack host (anonymous downloads). Completed tests, taught ticks and badges live on-device; export/import between your own devices is the v1 answer to sync.</p>
+        </details>
+        <details>
+          <summary>How much does it cost? Is there a subscription?</summary>
+          <p>v1 has no paywall, no subscription and no ads — everything included for whoever has the app. One student per device in v1.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-navy">
+    <div class="wrap">
+      <div class="cta-box">
+        <h2 class="serif">Know where you stand, <em>topic by topic.</em></h2>
+        <p>Maths Milestones is coming soon to the App Store for iPhone and iPad. Private by design: your progress lives on your device.</p>
+        <a class="btn btn-secondary" href="#download" style="cursor:default">Coming soon on the App Store</a>
+        <p style="margin-top:18px;font-size:12.5px;color:rgba(232,237,245,.6)">Questions? <a href="mailto:contact@m-pax.net" style="color:var(--gold)">contact@m-pax.net</a> · <a href="privacy.html" style="color:var(--gold)">Privacy Policy</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>© <span id="year">2026</span> M-Pax. All rights reserved.</div>
+    <ul class="footer-links">
+      <li><a href="privacy.html">Privacy Policy</a></li>
+      <li><a href="https://m-pax.net">M-Pax</a></li>
+      <li><a href="mailto:contact@m-pax.net">Contact</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 10);
+  }, {passive:true});
+  const toggle = document.querySelector('.mobile-toggle');
+  const panel = document.getElementById('mobilePanel');
+  toggle.addEventListener('click', () => {
+    const open = panel.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+    toggle.textContent = open ? '✕' : '☰';
+  });
+  panel.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    panel.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.textContent = '☰';
+  }));
+</script>
+</body>
+</html>
